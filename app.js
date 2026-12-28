@@ -53,6 +53,104 @@
     });
   });
 
+  /* ---------- screenshot galleries and lightbox ---------- */
+  var lb = document.querySelector("[data-lightbox]");
+  var lbImg = lb ? lb.querySelector("[data-lb-img]") : null;
+  var lbCap = lb ? lb.querySelector("[data-lb-cap]") : null;
+  var lbShots = [];
+  var lbIndex = 0;
+  var lastFocus = null;
+
+  function lbShow(i) {
+    if (!lbShots.length) return;
+    lbIndex = (i + lbShots.length) % lbShots.length;
+    var s = lbShots[lbIndex];
+    lbImg.setAttribute("src", s.src);
+    lbImg.setAttribute("alt", s.cap || "");
+    lbCap.textContent = s.cap ? s.cap + (lbShots.length > 1 ? " · " + (lbIndex + 1) + " " + s.of + " " + lbShots.length : "") : "";
+    if (lbShots.length > 1) {
+      lb.querySelector("[data-lb-prev]").removeAttribute("hidden");
+      lb.querySelector("[data-lb-next]").removeAttribute("hidden");
+    }
+  }
+  function lbOpen(shots, i, trigger) {
+    if (!lb) return;
+    lbShots = shots;
+    lastFocus = trigger || null;
+    lbShow(i);
+    lb.hidden = false;
+    document.documentElement.style.overflow = "hidden";
+    lb.querySelector("[data-lb-close]").focus();
+  }
+  function lbClose() {
+    if (!lb || lb.hidden) return;
+    lb.hidden = true;
+    document.documentElement.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
+  }
+
+  if (lb) {
+    lb.querySelector("[data-lb-close]").addEventListener("click", lbClose);
+    lb.querySelector("[data-lb-prev]").addEventListener("click", function () { lbShow(lbIndex - 1); });
+    lb.querySelector("[data-lb-next]").addEventListener("click", function () { lbShow(lbIndex + 1); });
+    lb.addEventListener("click", function (e) { if (e.target === lb) lbClose(); });
+    document.addEventListener("keydown", function (e) {
+      if (lb.hidden) return;
+      if (e.key === "Escape") lbClose();
+      else if (e.key === "ArrowRight") lbShow(lbIndex + 1);
+      else if (e.key === "ArrowLeft") lbShow(lbIndex - 1);
+    });
+  }
+
+  document.querySelectorAll("[data-gallery]").forEach(function (g) {
+    var main = g.querySelector("[data-main]");
+    var capEl = g.querySelector("[data-cap]");
+    var strip = g.querySelector("[data-thumbs]");
+    if (!main || !strip) return;
+    var of = g.getAttribute("data-of") || "of";
+    var shots = [{ src: main.getAttribute("src"), cap: main.getAttribute("alt"), of: of }]
+      .concat(Array.prototype.slice.call(strip.querySelectorAll("[data-shot]")).map(function (im) {
+        return { src: im.getAttribute("src"), cap: im.getAttribute("alt"), of: of };
+      }));
+    var current = 0;
+
+    function select(i) {
+      current = i;
+      main.setAttribute("src", shots[i].src);
+      main.setAttribute("alt", shots[i].cap);
+      if (capEl) capEl.textContent = shots[i].cap;
+      Array.prototype.forEach.call(strip.querySelectorAll(".thumb"), function (b, j) {
+        b.setAttribute("aria-pressed", j === i ? "true" : "false");
+      });
+    }
+
+    if (shots.length > 1) {
+      shots.forEach(function (s, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "thumb";
+        b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+        b.setAttribute("aria-label", s.cap || "");
+        var im = document.createElement("img");
+        im.src = s.src;
+        im.alt = "";
+        im.loading = "lazy";
+        b.appendChild(im);
+        b.addEventListener("click", function () { select(i); });
+        b.addEventListener("mouseenter", function () { select(i); });
+        strip.appendChild(b);
+      });
+      strip.hidden = false;
+    }
+
+    main.addEventListener("click", function () { lbOpen(shots, current, main); });
+    main.setAttribute("tabindex", "0");
+    main.setAttribute("role", "button");
+    main.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); lbOpen(shots, current, main); }
+    });
+  });
+
   /* ---------- reveal on scroll (subtle, opt-out) ---------- */
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var targets = document.querySelectorAll("[data-reveal]");
