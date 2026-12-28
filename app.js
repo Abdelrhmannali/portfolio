@@ -94,6 +94,14 @@
     lb.querySelector("[data-lb-prev]").addEventListener("click", function () { lbShow(lbIndex - 1); });
     lb.querySelector("[data-lb-next]").addEventListener("click", function () { lbShow(lbIndex + 1); });
     lb.addEventListener("click", function (e) { if (e.target === lb) lbClose(); });
+    lb.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab") return;
+      var f = lb.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
     document.addEventListener("keydown", function (e) {
       if (lb.hidden) return;
       if (e.key === "Escape") lbClose();
