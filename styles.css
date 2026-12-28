@@ -64,8 +64,8 @@ svg{flex:0 0 auto}
 bdi,.mono,.num{font-family:var(--mono);font-style:normal}
 html[lang="ar"] .mono,html[lang="ar"] bdi{font-family:var(--mono)}
 .kicker{display:flex;align-items:center;gap:12px}
-.portrait{width:56px;height:56px;border-radius:50%;object-fit:cover;border:1px solid var(--border);box-shadow:0 6px 18px rgba(0,0,0,.35);flex:0 0 auto}
-@media (max-width:560px){.portrait{width:46px;height:46px}}
+.portrait{width:120px;height:120px;border-radius:50%;object-fit:cover;border:1px solid var(--border);box-shadow:0 6px 18px rgba(0,0,0,.35);flex:0 0 auto}
+@media (max-width:560px){.portrait{width:92px;height:92px}}
 .skip{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip:focus{position:fixed;inset-inline-start:14px;top:14px;width:auto;height:auto;margin:0;clip:auto;overflow:visible;background:var(--accent);color:var(--accent-ink);padding:10px 16px;z-index:100;font-weight:600}
 

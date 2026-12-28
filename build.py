@@ -139,7 +139,7 @@ CONTENT["en"] = {
     "exp_h2": "Where the two years went.",
     "exp_work": "Work", "exp_edu": "Education",
     "jobs": [
-        ("Present", "External Lecturer, remote", "Emaar Higher Institute",
+        ("09/2026 – Present", "External Lecturer, remote", "Emaar Higher Institute",
          "Lectures in the software diploma: databases and programming fundamentals."),
         ("02/2026 – 06/2026", "Back-End Developer", "Camel Case · Jeddah, Saudi Arabia",
          "Laravel back end for a product team: REST endpoints, database work, and the integrations the front end depends on."),
@@ -294,7 +294,7 @@ CONTENT["ar"] = {
     "exp_h2": "أين ذهبت السنتان.",
     "exp_work": "العمل", "exp_edu": "التعليم",
     "jobs": [
-        ("الآن", "محاضر خارجي، عن بُعد", "معهد إعمار العالي",
+        ("09/2026 – الآن", "محاضر خارجي، عن بُعد", "معهد إعمار العالي",
          "محاضرات في دبلومة البرمجيات: قواعد البيانات وأساسيات البرمجة."),
         ("02/2026 – 06/2026", "مطوّر باك إند", "Camel Case · جدة، السعودية",
          "باك إند Laravel لفريق منتج: واجهات REST، وأعمال قاعدة البيانات، والتكاملات التي تعتمد عليها الواجهة."),
@@ -488,7 +488,7 @@ def hero_html(c):
   <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div>
-        <p class="kicker"><img class="portrait" src="{data_uri('/assets/shots/portrait.webp')}" alt="{esc(c['brand'])}" width="72" height="72">{esc(c['kicker'])}</p>
+        <p class="kicker"><img class="portrait" src="{data_uri('/assets/shots/portrait-crop.webp')}" alt="{esc(c['brand'])}" width="120" height="120">{esc(c['kicker'])}</p>
         <h1>{esc(c['h1'])}</h1>
         <p class="lede">{esc(c['lede'])}</p>
         <div class="meta-row">
@@ -591,6 +591,7 @@ def work_html(c):
         <div>
           <div class="block-label">{esc(c['problem'])}</div>
           <p>{esc(p['problem'])}</p>
+          <div class="block-label" style="margin-top:18px">{esc(c['built'])}</div>
           <ul class="eng">{bullets}</ul>
           {actions}
           {note}
