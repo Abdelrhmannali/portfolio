@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Abdelrhman Ali — Full Stack Developer</title>
+<link rel="canonical" href="https://abdelrhmanali.vercel.app/en/">
+<meta name="robots" content="noindex">
+<script>
+  (function () {
+    var lang = null;
+    try { lang = localStorage.getItem("aa-lang"); } catch (e) {}
+    if (lang !== "ar" && lang !== "en") {
+      lang = (navigator.language || "en").toLowerCase().indexOf("ar") === 0 ? "ar" : "en";
+    }
+    location.replace("/" + lang + "/");
+  })();
+</script>
+</head>
+<body>
+<p><a href="/en/">English</a> · <a href="/ar/">العربية</a></p>
+</body>
+</html>
