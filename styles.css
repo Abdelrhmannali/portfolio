@@ -309,3 +309,14 @@ footer{border-top:1px solid var(--border-soft);padding-block:28px;color:var(--di
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* ---------- project shots ---------- */
+.shot{margin:20px 0 6px;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--elevated);box-shadow:var(--shadow)}
+.shot img{width:100%;height:auto;display:block}
+.shot-row{margin:16px 0 0}
+.shot-row img{transition:transform .35s var(--ease)}
+.shot-row:hover img{transform:scale(1.015)}
+.live-list{list-style:none;margin:0;padding:2px 0 4px;display:grid;gap:12px}
+.live-list li{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;color:var(--text)}
+.live-meta{margin-inline-start:auto;color:var(--dim);font-size:11.5px}
+.dot-ok{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 20%,transparent);flex:0 0 auto}
